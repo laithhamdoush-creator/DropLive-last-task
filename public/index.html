@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DropLive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>DropLive</h1>
+    <div class="online">
+      <span class="dot"></span>
+      Online now: <strong id="online-count">0</strong>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Upload a file</h2>
+      <form id="upload-form">
+        <input type="text" name="title" placeholder="Title" maxlength="100" required>
+        <textarea name="description" placeholder="Description" maxlength="500" rows="3"></textarea>
+        <input type="file" name="file" accept="image/jpeg,image/png,image/webp" required>
+        <small>jpeg, png or webp, max 5MB</small>
+        <button type="submit" id="upload-btn">Upload</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section>
+      <h2>Uploaded items</h2>
+      <div id="items" class="grid"></div>
+    </section>
+  </main>
+
+  <input type="file" id="replace-input" accept="image/jpeg,image/png,image/webp" hidden>
+
+  <footer class="footer">
+    Quotes from <a href="https://zenquotes.io/" target="_blank" rel="noopener">ZenQuotes API</a>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
